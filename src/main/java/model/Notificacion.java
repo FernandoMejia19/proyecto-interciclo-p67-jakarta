@@ -1,53 +1,47 @@
 package model;
 
-import jakarta.persistence.*;
 import java.io.Serializable;
 
-@Entity
-@Table(name = "notificaciones")
+// Hemos quitado @Entity y @Table para evitar que WildFly busque una base de datos
 public class Notificacion implements Serializable {
-	private static final long serialVersionUID = 1L;
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "not_id")
+    private static final long serialVersionUID = 1L;
+
+    // Quitamos @Id y @GeneratedValue
     private Integer id;
-
-    @Column(name = "not_email_destinatario")
     private String emailDestinatario;
-
-    @Column(name = "not_descripcion")
     private String descripcion;
 
-	public Integer getId() {
-		return id;
-	}
+    // Constructor vacío obligatorio para que JAX-RS (JSON) funcione
+    public Notificacion() {
+    }
 
-	public void setId(Integer id) {
-		this.id = id;
-	}
+    public Notificacion(String emailDestinatario, String descripcion) {
+        this.emailDestinatario = emailDestinatario;
+        this.descripcion = descripcion;
+    }
 
-	public String getEmailDestinatario() {
-		return emailDestinatario;
-	}
+    // Getters y Setters normales
+    public Integer getId() {
+        return id;
+    }
 
-	public void setEmailDestinatario(String emailDestinatario) {
-		this.emailDestinatario = emailDestinatario;
-	}
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-	public String getDescripcion() {
-		return descripcion;
-	}
+    public String getEmailDestinatario() {
+        return emailDestinatario;
+    }
 
-	public void setDescripcion(String descripcion) {
-		this.descripcion = descripcion;
-	}
+    public void setEmailDestinatario(String emailDestinatario) {
+        this.emailDestinatario = emailDestinatario;
+    }
 
-	public Notificacion( String emailDestinatario, String descripcion) {
-		super();
-		this.emailDestinatario = emailDestinatario;
-		this.descripcion = descripcion;
-	}
-	public Notificacion() {
-	}
-    
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
 }
