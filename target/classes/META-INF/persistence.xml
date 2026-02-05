@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+
+    <persistence-unit name="SimplePU" transaction-type="JTA">
+
+        <jta-data-source>java:jboss/datasources/ejOracleDS</jta-data-source>
+
+        <properties>
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.Oracle12cDialect"/>
+
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <property name="hibernate.transaction.jta.platform"
+                      value="org.hibernate.engine.transaction.jta.platform.internal.JBossAppServerJtaPlatform"/>
+        </properties>
+
+    </persistence-unit>
+</persistence>
